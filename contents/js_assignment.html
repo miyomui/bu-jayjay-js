@@ -47,6 +47,35 @@
 
     <h3>Your solution for assignment</h3>
 
-</body>
+    <input id="txtTask" type="text" placeholder="Enter new task">
+    <button onclick="add()">Add</button>
+    <button onclick="clearTodo()">Clear all todos</button>
+
+    <ul id="todoList"></ul>
+
+    <script>
+    function add() {
+      let task = document.getElementById("txtTask").value.trim();
+      if (task === "") return;
+
+      let li = document.createElement("li");
+        li.innerHTML = `
+          <input type="checkbox" 
+                onchange="this.nextElementSibling.style.textDecoration = this.checked ? 'line-through' : 'none';
+                            this.nextElementSibling.style.color = this.checked ? 'gray' : 'black'">
+          <span>${task}</span>
+        `;
+
+
+      document.getElementById("todoList").appendChild(li);
+      document.getElementById("txtTask").value = "";
+    }
+
+    function clearTodo() {
+      document.getElementById("todoList").innerHTML = "";
+    }
+    </script>
+
+    </body>
 
 </html>

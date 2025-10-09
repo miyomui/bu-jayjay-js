@@ -36,7 +36,7 @@
     <h3>Create an UI with functions as below
     </h3>
     <img src="./../images/exercise_01.png">
-    </p>
+    <p>
     <ul>
         <li>'Add': to add new input first name and last name as new record in table
         </li>
@@ -50,6 +50,52 @@
 
     <h2>Your solution for exercise</h2>
 
-</body>
+    <input id="txtFirstname" type="text" placeholder="Enter first name">
+    <input id="txtLastname" type="text" placeholder="Enter last name">
+    <input type="button" value="Add" onclick="add()">
+    <input type="button" value="Reset Input" onclick="resetInput()">
+    <input type="button" value="Reset Table" onclick="resetTable()">
 
+    <table id="myTable" border="1" style="margin-top:10px;">
+    <tr>
+        <th>First name</th>
+        <th>Last name</th>
+    </tr>
+    <tr>
+        <td>Jay</td>
+        <td>Wow</td>
+    </tr>
+    </table>
+
+
+    <script>
+    function add() {
+        let first = document.getElementById("txtFirstname").value;
+        let last = document.getElementById("txtLastname").value;
+        if (first === "" || last === "") return alert("Please enter both names");
+
+        let table = document.getElementById("myTable");
+        let row = table.insertRow(-1);
+        row.insertCell(0).innerText = first;
+        row.insertCell(1).innerText = last;
+        resetInput();
+    }
+
+    function resetInput() {
+        document.getElementById("txtFirstname").value = "";
+        document.getElementById("txtLastname").value = "";
+    }
+
+    function resetTable() {
+        let table = document.getElementById("myTable");
+        table.innerHTML = `
+            <tr>
+            <th>First name</th>
+            <th>Last name</th>
+            </tr>
+        `;
+    }
+    </script>
+
+    </body>
 </html>
